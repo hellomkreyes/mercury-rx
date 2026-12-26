@@ -72,6 +72,15 @@ test.describe('smoke', { tag: '@smoke' }, () => {
     await expect(toggle).toBeFocused();
   });
 
+  for (const path of ['/', '/404.html']) {
+    test(`${path} prints the bantay seal in the console once`, async ({ page }) => {
+      const seals: string[] = [];
+      page.on('console', (message) => { if (/[\u2801-\u28FF]/.test(message.text())) seals.push(message.text()); });
+      await page.goto(path, { waitUntil: 'load' });
+      await expect.poll(() => seals.length).toBe(1);
+    });
+  }
+
   test('the 404 page points home', async ({ page }) => {
     await page.goto('/404.html');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.notFound.title);
