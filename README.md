@@ -54,6 +54,10 @@ Here's what I did to make sure this tracker wasn't another victim of AI slop:
 2. `{placeholders}` are filled by `src/view.ts`;
 3. `npm test` fails if one doesn't resolve.
 
+## Bantay 🐕
+
+Open the browser console: the red wax seal is *bantay* ("guard"), M.K.'s mark in Baybayin. It lives in `public/bantay.js`, copied as-is from the [chibimuere](https://github.com/hellomkreyes/chibimuere) repo. Edit it there first.
+
 ## Fonts
 
 Jersey 10,
